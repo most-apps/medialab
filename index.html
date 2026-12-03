@@ -52,7 +52,7 @@
     background: repeating-linear-gradient(90deg, var(--lane) 0 7vh, transparent 7vh 13vh); }
 
   /* Convoy: every vehicle shares one speed, so they never overlap. They face left, so they drive right to left. */
-  .vehicle { position: absolute; bottom: 9vh; z-index: 2; display: block; animation: drive 28s linear infinite; }
+  .vehicle { position: absolute; bottom: 9vh; z-index: 4; display: block; animation: drive 28s linear infinite; }
   @keyframes drive { from { left: 105vw; } to { left: -20vw; } }
 
   /* ---------- top: logo + overhead highway sign ---------- */
