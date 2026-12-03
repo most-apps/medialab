@@ -41,8 +41,9 @@
   .c3 { top: 24vh; animation-duration: 230s; animation-delay: -200s; transform: scale(.55); }
   @keyframes drift { from { left: -25vw; } to { left: 110vw; } }
 
-  .plane { position: absolute; top: 25vh; width: 12vh; animation: fly 46s linear infinite; animation-delay: -8s; }
-  @keyframes fly { from { left: -15vw; } to { left: 115vw; } }
+  .plane { position: absolute; width: 10vh; animation: fly 50s linear infinite; animation-delay: -8s; }
+  .plane img { width: 100%; display: block; transform: rotate(32deg); }
+  @keyframes fly { from { left: -15vw; top: 46vh; } to { left: 115vw; top: 14vh; } }
 
   .skyline { position: absolute; left: 0; right: 0; bottom: 22vh; height: 26vh; width: 100%; }
   .grass { position: absolute; left: 0; right: 0; bottom: 15vh; height: 8vh; background: var(--grass); border-top: 1vh solid var(--grass-dark); }
@@ -50,12 +51,9 @@
   .road::before { content: ""; position: absolute; left: 0; right: 0; top: 6.6vh; height: .8vh;
     background: repeating-linear-gradient(90deg, var(--lane) 0 7vh, transparent 7vh 13vh); }
 
-  .vehicle { position: absolute; animation: drive linear infinite; }
-  .bus { bottom: 9.4vh; height: 9vh; animation-duration: 24s; }
-  .car { bottom: 9.4vh; height: 5.6vh; animation-duration: 15s; animation-delay: -9s; }
-  .truck { bottom: 9.4vh; height: 7.4vh; animation-duration: 31s; animation-delay: -19s; }
-  .vehicle svg, .plane svg { height: 100%; width: auto; display: block; }
-  @keyframes drive { from { left: -30vw; } to { left: 115vw; } }
+  /* Convoy: every vehicle shares one speed, so they never overlap. They face left, so they drive right to left. */
+  .vehicle { position: absolute; bottom: 9vh; z-index: 2; display: block; animation: drive 28s linear infinite; }
+  @keyframes drive { from { left: 105vw; } to { left: -20vw; } }
 
   /* ---------- top: logo + overhead highway sign ---------- */
   .logo { position: absolute; top: 3vh; left: 3vw; height: 11vh; z-index: 5; }
@@ -81,15 +79,16 @@
   .billboard { position: relative; display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--ink); transition: transform .15s ease; }
   .billboard:hover, .billboard:focus-visible { transform: translateY(-1.2vh) scale(1.02); outline: none; }
   .billboard:active { transform: scale(.99); }
-  .lamps { display: flex; gap: 16vh; height: 2.2vh; align-items: flex-end; }
+  .lamps { display: flex; gap: 12vh; margin-left: 20vh; height: 2.2vh; align-items: flex-end; }
   .lamps i { display: block; width: 5vh; height: 1.4vh; background: var(--frame); border-radius: 1vh 1vh 0 0; }
   .board { background: var(--frame); border-radius: 2vh; padding: 1.2vh; box-shadow: 0 1vh 0 rgba(31,36,43,.2); }
   .billboard:hover .board, .billboard:focus-visible .board { background: var(--go); }
-  .shot { position: relative; height: 32vh; aspect-ratio: 16 / 9; max-width: 40vw; background: #2f6fb0; border-radius: 1vh 1vh 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .shot { position: relative; height: 32vh; aspect-ratio: 16 / 9; max-width: 42vw; background: #2f6fb0; border-radius: 1vh 1vh 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .billboard:nth-child(even) .shot { background: #e08a1e; }
   .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .shot .ph { color: var(--white); font-weight: 900; font-size: 6vh; text-align: center; padding: 0 3vh; line-height: 1.05; }
-  .age { position: absolute; top: 1.4vh; left: 1.4vh; z-index: 2; background: var(--lane); color: var(--ink); font-weight: 900; font-size: 2.4vh; border: .4vh solid var(--ink); border-radius: 1vh; padding: .4vh 1.4vh; }
+  .board { position: relative; }
+  .age { position: absolute; top: -2.2vh; left: 2.4vh; z-index: 2; background: var(--lane); color: var(--ink); font-weight: 900; font-size: 2.4vh; border: .4vh solid var(--ink); border-radius: 1vh; padding: .4vh 1.4vh; }
   .caption { background: var(--white); border-radius: 0 0 1vh 1vh; padding: 1.4vh 2vh 1.6vh; width: 0; min-width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2vh; }
   .caption .t { min-width: 0; }
   .caption h2 { margin: 0; font-size: 3.3vh; line-height: 1.05; white-space: nowrap; }
@@ -97,7 +96,6 @@
   .caption kbd { font-family: inherit; font-weight: 700; background: var(--ink); color: var(--white); border-radius: .6vh; padding: 0 .8vh; margin-right: .2vh; }
   .play { flex: none; background: var(--go); color: var(--white); font-weight: 900; font-size: 3vh; border-radius: 5vh; padding: 1vh 2.4vh; white-space: nowrap; }
   .posts { display: flex; gap: 22vh; }
-  .car { animation-delay: -3s; }
   .posts i { display: block; width: 2.4vh; height: 7vh; background: #6d7780; }
 
   /* ---------- instruction painted on the road ---------- */
@@ -105,7 +103,7 @@
   .back .home { display: inline-flex; align-items: center; justify-content: center; width: 4.2vh; height: 4.2vh; border-radius: 1vh; background: var(--white); }
   .back .home svg { width: 2.8vh; height: 2.8vh; }
 
-  @media (prefers-reduced-motion: reduce) { .cloud, .plane, .vehicle { animation: none; left: 12vw; } .car { left: 60vw; } .truck { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cloud, .plane { animation: none; left: 12vw; top: 30vh; } .vehicle { animation-play-state: paused; } }
 </style>
 </head>
 <body>
@@ -113,9 +111,7 @@
 <!-- scenery -->
 <div class="sun"></div>
 <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-<div class="plane">
-  <svg viewBox="0 0 200 70"><path d="M8 40 Q8 30 22 30 L160 30 Q186 30 194 40 Q186 50 160 50 L22 50 Q8 50 8 40Z" fill="#fff"/><path d="M80 34 L120 34 L84 68 L70 68Z" fill="#d7e3ea"/><path d="M12 32 L30 32 L18 6 L8 6Z" fill="#ff5a36"/><g fill="#2f6fb0"><rect x="60" y="35" width="8" height="6" rx="2"/><rect x="74" y="35" width="8" height="6" rx="2"/><rect x="128" y="35" width="8" height="6" rx="2"/><rect x="142" y="35" width="8" height="6" rx="2"/><rect x="156" y="35" width="8" height="6" rx="2"/></g></svg>
-</div>
+<div class="plane"><img src="img/vehicles/airplane.png" alt=""></div>
 <svg class="skyline" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
   <g fill="#a9d3e3"><rect x="40" y="120" width="110" height="140"/><rect x="170" y="60" width="80" height="200"/><rect x="330" y="140" width="150" height="120"/><rect x="560" y="90" width="90" height="170"/><rect x="760" y="130" width="130" height="130"/><rect x="980" y="50" width="70" height="210"/><rect x="1120" y="110" width="140" height="150"/><rect x="1330" y="80" width="100" height="180"/><rect x="1470" y="150" width="130" height="110"/></g>
   <g fill="#86b9cd"><rect x="0" y="170" width="120" height="90"/><rect x="240" y="130" width="110" height="130"/><rect x="460" y="180" width="130" height="80"/><rect x="640" y="150" width="140" height="110"/><rect x="880" y="170" width="120" height="90"/><rect x="1040" y="140" width="100" height="120"/><rect x="1250" y="175" width="110" height="85"/><rect x="1420" y="120" width="80" height="140"/><path d="M0 235 H1600 V260 H0Z"/></g>
@@ -123,15 +119,14 @@
 <div class="grass"></div>
 <div class="road"></div>
 
-<div class="vehicle bus">
-  <svg viewBox="0 0 260 100"><rect x="4" y="6" width="250" height="78" rx="12" fill="#ffb320"/><rect x="4" y="58" width="250" height="8" fill="#e08a1e"/><g fill="#cfeefb"><rect x="18" y="18" width="34" height="28" rx="4"/><rect x="60" y="18" width="34" height="28" rx="4"/><rect x="102" y="18" width="34" height="28" rx="4"/><rect x="144" y="18" width="34" height="28" rx="4"/><rect x="214" y="18" width="34" height="34" rx="4"/></g><rect x="184" y="18" width="24" height="60" rx="3" fill="#cfeefb" stroke="#1f242b" stroke-width="3"/><circle cx="58" cy="84" r="14" fill="#1f242b"/><circle cx="58" cy="84" r="6" fill="#b9c2c9"/><circle cx="196" cy="84" r="14" fill="#1f242b"/><circle cx="196" cy="84" r="6" fill="#b9c2c9"/></svg>
-</div>
-<div class="vehicle car">
-  <svg viewBox="0 0 170 62"><path d="M6 46 V34 Q8 26 20 25 L40 23 L58 6 Q62 2 70 2 H104 Q112 2 117 8 L132 24 Q164 27 164 38 V46Z" fill="#e23c4a"/><path d="M64 9 H82 V24 H48Z M90 9 H104 Q108 9 111 13 L120 24 H90Z" fill="#cfeefb"/><circle cx="44" cy="48" r="12" fill="#1f242b"/><circle cx="44" cy="48" r="5" fill="#b9c2c9"/><circle cx="128" cy="48" r="12" fill="#1f242b"/><circle cx="128" cy="48" r="5" fill="#b9c2c9"/></svg>
-</div>
-<div class="vehicle truck">
-  <svg viewBox="0 0 230 84"><rect x="4" y="4" width="150" height="60" rx="6" fill="#2f6fb0"/><path d="M158 22 H196 Q204 22 208 30 L224 52 V64 H158Z" fill="#f4f6f8"/><path d="M166 30 H194 L206 48 H166Z" fill="#cfeefb"/><circle cx="44" cy="68" r="13" fill="#1f242b"/><circle cx="44" cy="68" r="5.5" fill="#b9c2c9"/><circle cx="118" cy="68" r="13" fill="#1f242b"/><circle cx="118" cy="68" r="5.5" fill="#b9c2c9"/><circle cx="192" cy="68" r="13" fill="#1f242b"/><circle cx="192" cy="68" r="5.5" fill="#b9c2c9"/></svg>
-</div>
+<!-- vehicles: Microsoft Fluent Emoji (MIT license, see img/vehicles/LICENSE.txt) -->
+<img class="vehicle" src="img/vehicles/bus.png" alt="" style="width:15.5vh; animation-delay:-0s">
+<img class="vehicle" src="img/vehicles/taxi.png" alt="" style="width:11vh; animation-delay:-4s">
+<img class="vehicle" src="img/vehicles/fire_engine.png" alt="" style="width:15vh; animation-delay:-8s">
+<img class="vehicle" src="img/vehicles/automobile.png" alt="" style="width:11vh; animation-delay:-12s">
+<img class="vehicle" src="img/vehicles/delivery_truck.png" alt="" style="width:13.5vh; animation-delay:-16s">
+<img class="vehicle" src="img/vehicles/sport_utility_vehicle.png" alt="" style="width:11.5vh; animation-delay:-20s">
+<img class="vehicle" src="img/vehicles/pickup_truck.png" alt="" style="width:12.5vh; animation-delay:-24s">
 
 <!-- content -->
 <div class="logo" id="logo"></div>
@@ -162,7 +157,7 @@
    MONTHLY CONFIG — the only part to edit each month.
    Images live in the img/ folder next to this file:
      logo  = MOST logo (dark version, for the light sky background)
-     image = a screenshot of the game (16:9 works best, 1280x720 or larger)
+     image = a screenshot of the game (any shape; the billboard sizes itself to fit, about 720px tall is plenty)
    If a screenshot is missing, the billboard shows the game title instead.
    After changing a game URL, also update the Edge URLAllowlist on the kiosks.
    ========================================================================== */
@@ -178,14 +173,14 @@ const CONFIG = {
       ages: "Ages 3–6",
       howTo: "Click or tap to play.",
       url: "https://pbskids.org/games/play/riding-with-rosie/701859",
-      image: "img/riding-with-rosie.png"
+      image: "img/riding-with-rosie.jpg"
     },
     {
       title: "Bus Simulator",
       ages: "Ages 7+",
       howTo: "<kbd>W</kbd> go <kbd>S</kbd> brake <kbd>A</kbd><kbd>D</kbd> steer",
       url: "https://www.crazygames.com/game/bus-simulator-evo",
-      image: "img/bus-simulator.png"
+      image: "img/bus-simulator.jpg"
     }
   ]
 };
@@ -211,11 +206,10 @@ for (const g of CONFIG.games) {
   a.className = "billboard";
   a.href = g.url;   /* opens in the same window; Edge's Home button returns here */
   a.innerHTML = `
-    <div class="lamps"><i></i><i></i><i></i></div>
     <div class="board">
+      <span class="age">${g.ages}</span>
       <div class="shot">
         <span class="ph">${g.title}</span>
-        <span class="age">${g.ages}</span>
       </div>
       <div class="caption">
         <div class="t"><h2>${g.title}</h2>${g.howTo ? `<p>${g.howTo}</p>` : ""}</div>
@@ -226,7 +220,7 @@ for (const g of CONFIG.games) {
   if (g.image) {
     const im = new Image();
     im.alt = "";
-    im.onload = () => { const s = a.querySelector(".shot"); s.querySelector(".ph").remove(); s.prepend(im); };
+    im.onload = () => { const s = a.querySelector(".shot"); s.querySelector(".ph").remove(); s.style.aspectRatio = im.naturalWidth + " / " + im.naturalHeight; s.prepend(im); };
     im.src = g.image;
   }
   wrap.appendChild(a);
